@@ -21,22 +21,37 @@ class Program
             switch (opcion)
             {
                 case 1:
-                    Console.WriteLine($"Saldo actual: S/ {saldo}");
+                    Console.WriteLine("Saldo actual: S/ " + saldo);
                     break;
+
                 case 2:
                     Console.Write("Cuanto desea depositar? S/ ");
                     double.TryParse(Console.ReadLine(), out double deposito);
-                    saldo += deposito;
-                    Console.WriteLine("Monto depositado.");
+                    saldo = saldo + deposito;
+                    Console.WriteLine("Monto depositado con exito.");
                     break;
+
                 case 3:
                     Console.Write("Cuanto desea retirar? S/ ");
                     double.TryParse(Console.ReadLine(), out double retiro);
-                    saldo -= retiro;
-                    Console.WriteLine("Retiro realizado.");
+
+                    if (retiro <= saldo)
+                    {
+                        saldo = saldo - retiro;
+                        Console.WriteLine("Retiro exitoso.");
+                    }
+                    else
+                    {
+                        Console.WriteLine("No tienes suficiente saldo.");
+                    }
                     break;
+
                 case 4:
                     Console.WriteLine("Saliendo...");
+                    break;
+
+                default:
+                    Console.WriteLine("Opcion incorrecta.");
                     break;
             }
         }
