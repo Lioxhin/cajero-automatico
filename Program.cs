@@ -27,22 +27,37 @@ class Program
                 case 2:
                     Console.Write("Cuanto desea depositar? S/ ");
                     double.TryParse(Console.ReadLine(), out double deposito);
-                    saldo = saldo + deposito;
-                    Console.WriteLine("Monto depositado con exito.");
+
+                    if (deposito > 0)
+                    {
+                        saldo = saldo + deposito;
+                        Console.WriteLine("Monto depositado con exito.");
+                    }
+                    else
+                    {
+                        Console.WriteLine("Ese monto no es valido.");
+                    }
                     break;
 
                 case 3:
                     Console.Write("Cuanto desea retirar? S/ ");
                     double.TryParse(Console.ReadLine(), out double retiro);
 
-                    if (retiro <= saldo)
+                    if (retiro > 0)
                     {
-                        saldo = saldo - retiro;
-                        Console.WriteLine("Retiro exitoso.");
+                        if (retiro <= saldo)
+                        {
+                            saldo = saldo - retiro;
+                            Console.WriteLine("Retiro exitoso.");
+                        }
+                        else
+                        {
+                            Console.WriteLine("No tienes suficiente saldo.");
+                        }
                     }
                     else
                     {
-                        Console.WriteLine("No tienes suficiente saldo.");
+                        Console.WriteLine("Monto no valido.");
                     }
                     break;
 
