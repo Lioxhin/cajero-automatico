@@ -17,6 +17,28 @@ class Program
             Console.Write("Por favor, elija una opcion: ");
 
             int.TryParse(Console.ReadLine(), out opcion);
+
+            switch (opcion)
+            {
+                case 1:
+                    Console.WriteLine($"Saldo actual: S/ {saldo}");
+                    break;
+                case 2:
+                    Console.Write("Cuanto desea depositar? S/ ");
+                    double.TryParse(Console.ReadLine(), out double deposito);
+                    saldo += deposito;
+                    Console.WriteLine("Monto depositado.");
+                    break;
+                case 3:
+                    Console.Write("Cuanto desea retirar? S/ ");
+                    double.TryParse(Console.ReadLine(), out double retiro);
+                    saldo -= retiro;
+                    Console.WriteLine("Retiro realizado.");
+                    break;
+                case 4:
+                    Console.WriteLine("Saliendo...");
+                    break;
+            }
         }
     }
 }
